@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t3 d3">
+  <title id="t3">SkillsBench v4 依 Skills 數量的平均通過率比較</title>
+  <desc id="d3">嚴格依 0% 至 60% 比例尺繪製 SkillsBench v4 附錄 F.1 表 8 的三組數據：1 項 32.2% 對 50.2%、2 至 3 項 34.4% 對 53.4%、4 項以上 34.8% 對 44.9%。</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .lbl-title { font: 800 22px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #111318; }
+    .lbl-sub { font: 500 17px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #464e5e; }
+    .lbl-grp { font: 800 20px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #111318; }
+    .lbl-val { font: 700 18px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #111318; }
+    .lbl-delta { font: 800 18px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0b5c51; }
+    .grid { stroke: #d7dde6; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .axis { stroke: #111318; stroke-width: 2; }
+    .bar-base { fill: #9ba6ba; transform-box: fill-box; transform-origin: left center; animation: growX 0.7s ease-out both; }
+    .bar-skill { fill: #0f7b6c; transform-box: fill-box; transform-origin: left center; animation: growX 0.85s cubic-bezier(.22,.61,.36,1) both; }
+    .d1 { animation-delay: 0.1s; }
+    .d2 { animation-delay: 0.3s; }
+    .d3 { animation-delay: 0.5s; }
+    .txt { opacity: 1; animation: fadeIn 0.4s ease-out both; animation-delay: 0.75s; }
+    @keyframes growX {
+      from { transform: scaleX(0.15); opacity: 0.45; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+    @keyframes fadeIn { from { opacity: 0.35; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .bar-base, .bar-skill, .txt { animation: none; transform: none; opacity: 1; }
+    }
+  </style>
+  <rect class="bg" width="1200" height="420"/>
+  <text x="48" y="46" class="lbl-title">SkillsBench v4：不同 Skills 數量的平均通過率</text>
+  <text x="48" y="76" class="lbl-sub">灰＝未提供 Skills｜綠＝提供整理後 Skills（比例尺 0%–60%，每 10%＝120px；註：非同任務控制實驗）</text>
+
+  <!-- Gridlines x=240 (0%) to x=960 (60%) -->
+  <line x1="240" y1="104" x2="240" y2="352" class="axis"/>
+  <line x1="480" y1="104" x2="480" y2="352" class="grid"/>
+  <line x1="720" y1="104" x2="720" y2="352" class="grid"/>
+  <line x1="960" y1="104" x2="960" y2="352" class="grid"/>
+  <text x="228" y="378" class="lbl-sub">0%</text>
+  <text x="462" y="378" class="lbl-sub">20%</text>
+  <text x="702" y="378" class="lbl-sub">40%</text>
+  <text x="942" y="378" class="lbl-sub">60%</text>
+
+  <!-- Group 1: 1 skill (32.2% = 386.4px, 50.2% = 602.4px) -->
+  <text x="48" y="148" class="lbl-grp">1 項 Skill</text>
+  <rect x="240" y="114" width="386" height="28" rx="3" class="bar-base d1"/>
+  <text x="636" y="134" class="lbl-val txt">32.2%</text>
+  <rect x="240" y="148" width="602" height="28" rx="3" class="bar-skill d1"/>
+  <text x="852" y="168" class="lbl-val txt">50.2%</text>
+  <text x="990" y="156" class="lbl-delta txt">+18.0 pp</text>
+
+  <!-- Group 2: 2-3 skills (34.4% = 412.8px, 53.4% = 640.8px) -->
+  <text x="48" y="232" class="lbl-grp">2～3 項 Skills</text>
+  <rect x="240" y="198" width="413" height="28" rx="3" class="bar-base d2"/>
+  <text x="663" y="218" class="lbl-val txt">34.4%</text>
+  <rect x="240" y="232" width="641" height="28" rx="3" class="bar-skill d2"/>
+  <text x="891" y="252" class="lbl-val txt">53.4%</text>
+  <text x="990" y="240" class="lbl-delta txt">+19.0 pp</text>
+
+  <!-- Group 3: 4+ skills (34.8% = 417.6px, 44.9% = 538.8px) -->
+  <text x="48" y="316" class="lbl-grp">4 項以上</text>
+  <rect x="240" y="282" width="418" height="28" rx="3" class="bar-base d3"/>
+  <text x="668" y="302" class="lbl-val txt">34.8%</text>
+  <rect x="240" y="316" width="539" height="28" rx="3" class="bar-skill d3"/>
+  <text x="789" y="336" class="lbl-val txt">44.9%</text>
+  <text x="990" y="324" class="lbl-delta txt">+10.1 pp</text>
+</svg>

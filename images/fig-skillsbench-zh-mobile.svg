@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="720" height="620" role="img" aria-labelledby="t3m d3m">
+  <title id="t3m">SkillsBench v4 依 Skills 數量的平均通過率比較</title>
+  <desc id="d3m">直式比例條顯示 SkillsBench v4 附錄 F.1 表 8 的三組平均通過率比較。</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .lbl-title { font: 800 32px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #111318; }
+    .lbl-sub { font: 500 25px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #464e5e; }
+    .lbl-grp { font: 800 28px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #111318; }
+    .lbl-val { font: 700 25px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #111318; }
+    .lbl-delta { font: 800 25px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0b5c51; }
+    .bar-base { fill: #9ba6ba; transform-box: fill-box; transform-origin: left center; animation: growX 0.7s ease-out both; }
+    .bar-skill { fill: #0f7b6c; transform-box: fill-box; transform-origin: left center; animation: growX 0.85s cubic-bezier(.22,.61,.36,1) both; }
+    .d1 { animation-delay: 0.1s; }
+    .d2 { animation-delay: 0.3s; }
+    .d3 { animation-delay: 0.5s; }
+    @keyframes growX {
+      from { transform: scaleX(0.18); opacity: 0.45; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bar-base, .bar-skill { animation: none; transform: none; opacity: 1; }
+    }
+  </style>
+  <rect class="bg" width="720" height="620"/>
+  <text x="36" y="48" class="lbl-title">SkillsBench v4 通過率</text>
+  <text x="36" y="84" class="lbl-sub">灰＝無 Skills｜綠＝有 Skills</text>
+
+  <!-- Max bar width 520px = 60% => 8.667px per 1% -->
+  <text x="36" y="148" class="lbl-grp">1 項 Skill</text>
+  <text x="510" y="148" class="lbl-delta">+18.0 pp</text>
+  <rect x="36" y="164" width="279" height="36" rx="4" class="bar-base d1"/>
+  <text x="328" y="191" class="lbl-val">32.2%</text>
+  <rect x="36" y="208" width="435" height="36" rx="4" class="bar-skill d1"/>
+  <text x="484" y="235" class="lbl-val">50.2%</text>
+
+  <text x="36" y="302" class="lbl-grp">2～3 項 Skills</text>
+  <text x="510" y="302" class="lbl-delta">+19.0 pp</text>
+  <rect x="36" y="318" width="298" height="36" rx="4" class="bar-base d2"/>
+  <text x="347" y="345" class="lbl-val">34.4%</text>
+  <rect x="36" y="362" width="463" height="36" rx="4" class="bar-skill d2"/>
+  <text x="512" y="389" class="lbl-val">53.4%</text>
+
+  <text x="36" y="456" class="lbl-grp">4 項以上</text>
+  <text x="510" y="456" class="lbl-delta">+10.1 pp</text>
+  <rect x="36" y="472" width="302" height="36" rx="4" class="bar-base d3"/>
+  <text x="351" y="499" class="lbl-val">34.8%</text>
+  <rect x="36" y="516" width="389" height="36" rx="4" class="bar-skill d3"/>
+  <text x="438" y="543" class="lbl-val">44.9%</text>
+</svg>

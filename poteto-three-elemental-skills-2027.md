@@ -100,6 +100,9 @@ Lauren 特別提醒初期人要留在迴圈內，但沒有給出放權順序。�
 貼文發布於台灣時間 2026 年 12 月 29 日凌晨，截至查證時僅六個多小時，國際開發者社群已有幾則切題的交鋒：
 
 - **Daniel Miessler**：在 [2026-12-28 19:46 UTC 的回覆](https://x.com/DanielMiessler/status/2137636399398719954)中質疑，既然設計原則、目標與評估這麼根本，為什麼要封裝成按需調用的 skill，而不是放進每次都會載入的系統基礎規範？按需載入省上下文，但 agent 可能漏讀；每次都載入比較保險，代價是占空間。
+
+![常駐載入規範與按需載入 Skill 的架構對照](images/fig-loading-zh.svg)
+*圖：常駐載入（CLAUDE.md／AGENTS.md）與按需載入（Agent Skills）兩種上下文策略的取捨對照。*
 - **Will（`@stillworklate`）**：在[回覆](https://x.com/stillworklate/status/2137633337313292600)中問了最難的一題——一項設計原則可能錯了好幾個月才冒出問題，到底該怎麼 eval 它？
 - **Lauren Tan 本人補充**：被問到 `pstack` 是否退場時，回覆 [*it will shrink more*](https://x.com/poteto/status/2137646172231909722)，確認她正往精簡技能體系的方向走，但未承諾最後只剩三個。
 - **其他社群案例**：Sebastian Bugal（`@nullnameguy`）[提到](https://x.com/nullnameguy/status/2137636344071324127)自己也在用類似的 `/decide`（無公開成效數據）；Nenad Mancevic（`@manca1`）[追問](https://x.com/manca1/status/2137649601368981769)怎麼把這套方法對應回商業指標。
@@ -111,6 +114,9 @@ Lauren 特別提醒初期人要留在迴圈內，但沒有給出放權順序。�
 以下資料均為獨立發布的文件或研究，不是針對這則貼文的回應：
 
 - **SkillsBench v4（2026-06-14，預印本）**：[arXiv 2602.12670v4](https://arxiv.org/abs/2602.12670v4) 測試顯示，提供整理過的 Skills 可讓平均通過率從 33.9% 升至 50.5%（+16.6 個百分點）；依數量分組看，2～3 項這組改善 +19.0 個百分點（34.4% → 53.4%），4 項以上只改善 +10.1 個百分點（34.8% → 44.9%）。要特別保留限制：這是不同任務間的分組統計，不是相同任務控制技能數量的實驗，也沒有測過 Lauren 指定的三個 skill。
+
+![SkillsBench v4 依 Skills 數量的平均通過率比較](images/fig-skillsbench-zh.svg)
+*圖：SkillsBench v4 附錄 F.1 表 8 的三組平均通過率比較（嚴格依 0%–60% 比例尺繪製）。註：各組為不同任務配置統計，非同任務控制變數實驗。*
 - **Evaluating AGENTS.md v3（2026-09-29，預印本）**：[arXiv 2602.11988v3](https://arxiv.org/abs/2602.11988v3) 提醒，加入通用專案層級上下文文件並未普遍提升成功率，平均推論成本反而增加超過 20%。換言之，agent 很聽話地讀完規則，不代表結果變好。本文的建議是：留專案特有、而且實際測得出差異的規範就好。
 - **Anthropic《Agent Skills》與 `CLAUDE.md`**：[官方文章（2025-10-16）](https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills)提出漸進式揭露，[Claude Code Memory 文件](https://code.claude.com/docs/en/memory)把每次載入的常駐指引（`CLAUDE.md`）和按需載入的多步驟程序（Skills）分開。照這個分法，Daniel Miessler 的質疑確實有道理——最底層的原則未必該放成按需 skill。
 - **OpenAI《Harness Engineering》與 `AGENTS.md`**：[官方文章（2026-02-11）](https://openai.com/index/harness-engineering/)用精簡 `AGENTS.md` 當索引，靠結構化文件、自訂 Linter、架構測試與 CI 真正落實約束。

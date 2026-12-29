@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 740" width="720" height="740" role="img" aria-labelledby="t4m d4m">
+  <title id="t4m">常駐載入規範與按需載入 Skill 的架構對照</title>
+  <desc id="d4m">直式版對照 CLAUDE.md／AGENTS.md 常駐載入與 Skills 按需載入的優缺點。</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .lbl-title { font: 800 32px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #111318; }
+    .lbl-code { font: 700 26px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0b5c51; }
+    .lbl-d { font: 800 28px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #111318; }
+    .lbl-sub { font: 500 25px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #464e5e; }
+    .box-a { fill: #f1f3f6; stroke: #111318; stroke-width: 3; }
+    .box-b { fill: #e6f4f1; stroke: #0f7b6c; stroke-width: 3; }
+    .box-warn { fill: #fff6e8; stroke: #b87320; stroke-width: 3; }
+    .edge-a { fill: none; stroke: #111318; stroke-width: 3.5; marker-end: url(#arr-am); stroke-dasharray: 90; stroke-dashoffset: 90; animation: drawLine 0.7s ease-out both; animation-delay: 0.25s; }
+    .edge-b { fill: none; stroke: #0f7b6c; stroke-width: 3.5; stroke-dasharray: 10 8; marker-end: url(#arr-bm); stroke-dashoffset: 72; animation: dashFlow 1.2s ease-out both; animation-delay: 0.5s; }
+    .step { opacity: 1; animation: fadeIn 0.5s ease-out both; }
+    .s1 { animation-delay: 0.1s; }
+    .s2 { animation-delay: 0.4s; }
+    @keyframes drawLine { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } }
+    @keyframes dashFlow { from { stroke-dashoffset: 72; opacity: 0.4; } to { stroke-dashoffset: 0; opacity: 1; } }
+    @keyframes fadeIn { from { opacity: 0.35; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .edge-a, .edge-b, .step { animation: none; stroke-dashoffset: 0; opacity: 1; }
+    }
+  </style>
+  <defs>
+    <marker id="arr-am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111318"/>
+    </marker>
+    <marker id="arr-bm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f7b6c"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="720" height="740"/>
+  <text x="36" y="48" class="lbl-title">常駐規範 vs 按需 Skill</text>
+
+  <g class="step s1">
+    <rect x="36" y="84" width="648" height="104" rx="4" class="box-a"/>
+    <text x="64" y="128" class="lbl-d">常駐載入</text>
+    <text x="64" y="164" class="lbl-code">CLAUDE.md / AGENTS.md</text>
+  </g>
+  <line x1="360" y1="188" x2="360" y2="218" class="edge-a"/>
+  <g class="step s1">
+    <rect x="36" y="226" width="648" height="114" rx="4" class="box-warn"/>
+    <text x="64" y="272" class="lbl-d">一致性較高</text>
+    <text x="64" y="312" class="lbl-sub">代價：長期膨脹、拉高成本</text>
+  </g>
+
+  <g class="step s2">
+    <rect x="36" y="400" width="648" height="104" rx="4" class="box-b"/>
+    <text x="64" y="444" class="lbl-d">按需載入</text>
+    <text x="64" y="480" class="lbl-code">Agent Skills (/skill)</text>
+  </g>
+  <line x1="360" y1="504" x2="360" y2="534" class="edge-b"/>
+  <g class="step s2">
+    <rect x="36" y="542" width="648" height="114" rx="4" class="box-warn"/>
+    <text x="64" y="588" class="lbl-d">節省上下文空間</text>
+    <text x="64" y="628" class="lbl-sub">代價：可能漏觸發或漏讀</text>
+  </g>
+</svg>

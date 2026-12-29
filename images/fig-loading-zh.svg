@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="t4 d4">
+  <title id="t4">常駐載入規範與按需載入 Skill 的架構對照</title>
+  <desc id="d4">對照 Daniel Miessler 質疑的核心權衡：CLAUDE.md 與 AGENTS.md 採常駐載入，一致性高但占上下文；Skills 採按需載入，省空間但可能漏讀。</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .lbl-title { font: 800 22px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #111318; }
+    .lbl-sub { font: 500 17px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #464e5e; }
+    .lbl-code { font: 700 19px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0b5c51; }
+    .lbl-d { font: 800 20px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #111318; }
+    .box-a { fill: #f1f3f6; stroke: #111318; stroke-width: 2.2; }
+    .box-b { fill: #e6f4f1; stroke: #0f7b6c; stroke-width: 2.5; }
+    .box-warn { fill: #fff6e8; stroke: #b87320; stroke-width: 2; }
+    .edge-a { fill: none; stroke: #111318; stroke-width: 2.8; marker-end: url(#arr-a); stroke-dasharray: 220; stroke-dashoffset: 220; animation: drawLine 0.7s ease-out both; animation-delay: 0.25s; }
+    .edge-b { fill: none; stroke: #0f7b6c; stroke-width: 2.8; stroke-dasharray: 9 6; marker-end: url(#arr-b); stroke-dashoffset: 72; animation: dashFlow 1.2s ease-out both; animation-delay: 0.5s; }
+    .step { opacity: 1; animation: fadeIn 0.5s ease-out both; }
+    .s1 { animation-delay: 0.1s; }
+    .s2 { animation-delay: 0.4s; }
+    @keyframes drawLine { from { stroke-dashoffset: 220; } to { stroke-dashoffset: 0; } }
+    @keyframes dashFlow { from { stroke-dashoffset: 72; opacity: 0.4; } to { stroke-dashoffset: 0; opacity: 1; } }
+    @keyframes fadeIn { from { opacity: 0.35; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .edge-a, .edge-b, .step { animation: none; stroke-dashoffset: 0; opacity: 1; }
+    }
+  </style>
+  <defs>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111318"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f7b6c"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1200" height="400"/>
+  <text x="48" y="46" class="lbl-title">常駐規範 vs 按需載入 Skill：上下文與一致性的權衡</text>
+  <text x="48" y="76" class="lbl-sub">呼應 Daniel Miessler 的質疑：底層原則該「每次都載入」還是「需要時才觸發」？</text>
+
+  <!-- Row 1: Always-on -->
+  <g class="step s1">
+    <rect x="48" y="114" width="280" height="106" rx="4" class="box-a"/>
+    <text x="68" y="156" class="lbl-d">常駐載入</text>
+    <text x="68" y="188" class="lbl-code">CLAUDE.md / AGENTS.md</text>
+  </g>
+  <line x1="328" y1="167" x2="432" y2="167" class="edge-a"/>
+  <g class="step s1">
+    <rect x="440" y="114" width="280" height="106" rx="4" class="box-a"/>
+    <text x="460" y="156" class="lbl-d">每次任務都進上下文</text>
+    <text x="460" y="188" class="lbl-sub">不靠模型判斷要不要讀</text>
+  </g>
+  <line x1="720" y1="167" x2="824" y2="167" class="edge-a"/>
+  <g class="step s1">
+    <rect x="832" y="114" width="320" height="106" rx="4" class="box-warn"/>
+    <text x="852" y="156" class="lbl-d">優點：一致性較高</text>
+    <text x="852" y="188" class="lbl-sub">代價：長期膨脹、拉高成本</text>
+  </g>
+
+  <!-- Row 2: On-demand -->
+  <g class="step s2">
+    <rect x="48" y="254" width="280" height="106" rx="4" class="box-b"/>
+    <text x="68" y="296" class="lbl-d">按需載入</text>
+    <text x="68" y="328" class="lbl-code">Agent Skills (/skill)</text>
+  </g>
+  <line x1="328" y1="307" x2="432" y2="307" class="edge-b"/>
+  <g class="step s2">
+    <rect x="440" y="254" width="280" height="106" rx="4" class="box-b"/>
+    <text x="460" y="296" class="lbl-d">符合條件才展開全文</text>
+    <text x="460" y="328" class="lbl-sub">漸進式揭露（Progressive）</text>
+  </g>
+  <line x1="720" y1="307" x2="824" y2="307" class="edge-b"/>
+  <g class="step s2">
+    <rect x="832" y="254" width="320" height="106" rx="4" class="box-warn"/>
+    <text x="852" y="296" class="lbl-d">優點：節省上下文空間</text>
+    <text x="852" y="328" class="lbl-sub">代價：可能漏觸發或漏讀</text>
+  </g>
+</svg>

@@ -13,18 +13,23 @@
     .edge { fill: none; stroke: #111318; stroke-width: 3.5; marker-end: url(#arr-dark-m); }
     .edge-teal { fill: none; stroke: #0f7b6c; stroke-width: 3.5; marker-end: url(#arr-teal-m); }
     .edge-dash { fill: none; stroke: #b87320; stroke-width: 3.5; stroke-dasharray: 10 8; marker-end: url(#arr-amber-m); }
-    .step { opacity: 1; animation: reveal 0.55s ease-out both; }
-    .s1 { animation-delay: 0.1s; }
-    .s2 { animation-delay: 0.35s; }
-    .s3 { animation-delay: 0.6s; }
-    .s4 { animation-delay: 0.85s; }
-    .s5 { animation-delay: 1.1s; }
+    .step { opacity: 1; animation: reveal 0.45s ease-out both; }
+    .s1 { animation-delay: 0.05s; }
+    .s2 { animation-delay: 0.25s; }
+    .s3 { animation-delay: 0.45s; }
+    .s4 { animation-delay: 0.65s; }
+    .s5 { animation-delay: 0.85s; }
+    .flow-dash { stroke-dasharray: 10 8; stroke-dashoffset: 90; animation: dashFlow 1.1s ease-out both; animation-delay: 0.5s; }
     @keyframes reveal {
       from { opacity: 0.35; }
       to { opacity: 1; }
     }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 90; opacity: 0.4; }
+      to { stroke-dashoffset: 0; opacity: 1; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .step { animation: none; opacity: 1; }
+      .step, .flow-dash { animation: none; opacity: 1; stroke-dashoffset: 0; }
     }
   </style>
   <defs>
@@ -49,43 +54,31 @@
     <text x="64" y="184" class="lbl-code">/design-principles</text>
     <text x="64" y="222" class="lbl-sub">長久決策原則（Context）</text>
   </g>
-
   <g class="step s2">
     <rect x="36" y="276" width="600" height="104" rx="4" class="card-build"/>
     <text x="64" y="320" class="lbl-title">Agent 執行（Build）</text>
     <text x="64" y="358" class="lbl-sub">依原則提出方案</text>
   </g>
-
   <g class="step s3">
     <rect x="36" y="412" width="600" height="104" rx="4" class="card-accent"/>
     <text x="64" y="456" class="lbl-code">/project-goals</text>
     <text x="64" y="494" class="lbl-sub">成功量尺（整體與子系統）</text>
   </g>
-
   <g class="step s4">
     <rect x="36" y="548" width="600" height="104" rx="4" class="card-accent"/>
     <text x="64" y="592" class="lbl-code">/empirical-research</text>
     <text x="64" y="630" class="lbl-sub">實證檢查（實測核對）</text>
   </g>
-
   <g class="step s5">
     <rect x="36" y="684" width="600" height="108" rx="4" class="card-human"/>
     <text x="64" y="728" class="lbl-title">人工審核與 Eval</text>
     <text x="64" y="766" class="lbl-tag">回寫更新原則與目標</text>
   </g>
 
-  <g class="step s2">
-    <line x1="336" y1="244" x2="336" y2="268" class="edge-teal"/>
-  </g>
-  <g class="step s3">
-    <line x1="336" y1="380" x2="336" y2="404" class="edge"/>
-  </g>
-  <g class="step s4">
-    <line x1="336" y1="516" x2="336" y2="540" class="edge-dash"/>
-    <text x="360" y="537" class="lbl-tag">原文未明列</text>
-  </g>
-  <g class="step s5">
-    <line x1="336" y1="652" x2="336" y2="676" class="edge-teal"/>
-    <path d="M 636 738 L 682 738 L 682 192 L 644 192" class="edge-dash"/>
-  </g>
+  <line x1="336" y1="244" x2="336" y2="268" class="edge-teal step s2"/>
+  <line x1="336" y1="380" x2="336" y2="404" class="edge step s3"/>
+  <line x1="336" y1="516" x2="336" y2="540" class="edge-dash flow-dash"/>
+  <text x="360" y="537" class="lbl-tag step s4">原文未明列</text>
+  <line x1="336" y1="652" x2="336" y2="676" class="edge-teal step s5"/>
+  <path d="M 636 738 L 682 738 L 682 192 L 644 192" class="edge-dash flow-dash"/>
 </svg>
