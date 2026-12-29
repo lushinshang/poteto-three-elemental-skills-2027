@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="t2 d2">
+  <title id="t2">自主放權的四個階段</title>
+  <desc id="d2">比例條顯示從人主導寫原則、建立 eval 驗證、開放低風險可回復決策，到高風險不可逆決策仍須人工核准的四階段放權階梯。</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .lbl-title { font: 800 22px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #111318; }
+    .lbl-sub { font: 500 18px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #464e5e; }
+    .lbl-w { font: 700 19px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #ffffff; }
+    .lbl-d { font: 700 19px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; fill: #111318; }
+    .step { opacity: 1; animation: fadeIn 0.5s ease-out both; }
+    .s1 { animation-delay: 0.1s; }
+    .s2 { animation-delay: 0.3s; }
+    .s3 { animation-delay: 0.5s; }
+    .s4 { animation-delay: 0.7s; }
+    @keyframes fadeIn { from { opacity: 0.35; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .step { animation: none; opacity: 1; } }
+  </style>
+  <rect class="bg" width="1200" height="360"/>
+  <text x="48" y="48" class="lbl-title">放權階梯：從「人在迴圈內」到「可驗證自主」</text>
+  <text x="48" y="78" class="lbl-sub">示意比例：橫軸代表各類任務中「建議由人把關 vs 可交由 agent 處理」的權重，實際須依 eval 調整</text>
+
+  <!-- Row 1: 100% human -->
+  <g class="step s1">
+    <text x="48" y="132" class="lbl-d">1. 定義原則與目標</text>
+    <rect x="290" y="106" width="820" height="36" rx="3" fill="#111318"/>
+    <text x="310" y="131" class="lbl-w">人主導（100% 人工決定）</text>
+  </g>
+  <!-- Row 2: 60% human / 40% agent -->
+  <g class="step s2">
+    <text x="48" y="192" class="lbl-d">2. 建立 Eval 與反例</text>
+    <rect x="290" y="166" width="492" height="36" rx="3" fill="#111318"/>
+    <rect x="786" y="166" width="324" height="36" rx="3" fill="#0f7b6c"/>
+    <text x="310" y="191" class="lbl-w">人審核案例（60%）</text>
+    <text x="806" y="191" class="lbl-w">Agent 跑評測（40%）</text>
+  </g>
+  <!-- Row 3: 25% human / 75% agent -->
+  <g class="step s3">
+    <text x="48" y="252" class="lbl-d">3. 低風險可回復決策</text>
+    <rect x="290" y="226" width="205" height="36" rx="3" fill="#111318"/>
+    <rect x="499" y="226" width="611" height="36" rx="3" fill="#0f7b6c"/>
+    <text x="306" y="251" class="lbl-w">抽查（25%）</text>
+    <text x="519" y="251" class="lbl-w">Agent 執行＋自動檢查（75%）</text>
+  </g>
+  <!-- Row 4: 85% human / 15% agent -->
+  <g class="step s4">
+    <text x="48" y="312" class="lbl-d">4. 高風險不可逆決策</text>
+    <rect x="290" y="286" width="697" height="36" rx="3" fill="#8a5310"/>
+    <rect x="991" y="286" width="119" height="36" rx="3" fill="#0f7b6c"/>
+    <text x="310" y="311" class="lbl-w">人工核准必要（85%）</text>
+    <text x="1001" y="311" class="lbl-w">提案 15%</text>
+  </g>
+</svg>

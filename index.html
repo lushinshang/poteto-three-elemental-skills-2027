@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>2027 年真的只需要三個 Agent Skill？拆解 Lauren Tan 的自主決策最小集</title>
+<meta name="description" content="拆解 Lauren Tan（@poteto）2026-12-28 UTC 推文提出的 3 個基礎 Agent Skills，對照社群直接回應、Anthropic／OpenAI／Google 官方文件與 arXiv 實證研究，補上最後一段落地寫法與失效邊界。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="2027 年真的只需要三個 Agent Skill？拆解 Lauren Tan 的自主決策最小集">
+<meta property="og:description" content="拆解 Lauren Tan（@poteto）2026-12-28 UTC 推文提出的 3 個基礎 Agent Skills，對照社群直接回應、Anthropic／OpenAI／Google 官方文件與 arXiv 實證研究，補上最後一段落地寫法與失效邊界。">
+<meta property="og:image" content="https://lushinshang.github.io/poteto-three-elemental-skills-2027/images/og-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="無文字的社論風格建築製圖插畫：石板玻璃方柱、黃銅藍綠水平稜鏡、放大鏡與網格卡片，以炭筆虛線圍繞發光多面體核心。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 年真的只需要三個 Agent Skill？拆解 Lauren Tan 的自主決策最小集">
+<meta name="twitter:description" content="拆解 Lauren Tan（@poteto）2026-12-28 UTC 推文提出的 3 個基礎 Agent Skills，對照社群直接回應、Anthropic／OpenAI／Google 官方文件與 arXiv 實證研究，補上最後一段落地寫法與失效邊界。">
+<meta name="twitter:image" content="https://lushinshang.github.io/poteto-three-elemental-skills-2027/images/og-hero.jpg">
+<meta property="og:url" content="https://lushinshang.github.io/poteto-three-elemental-skills-2027/">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+<style data-theme>
+/* theme: editorial-graphite */
+:root{--bg:#f1f3f6;--surface:#ffffff;--ink:#111318;--muted:#464e5e;--line:#cfd6e0;--accent:#0f7b6c;--accent-ink:#0b5c51;--note:#e8edf4;--code:#e3e8f0;--link:#0034d9;--card:#ffffff;--card-line:#111318;--shadow:0 10px 28px rgba(17,19,24,.07);--th-signal:#0f7b6c;--th-on-accent:#ffffff;--th-font-body:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--th-font-display:"PingFang TC","Hiragino Sans CNS","Helvetica Neue",Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;--th-font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--th-radius:2px;--th-radius-card:2px;--th-radius-note:0px;--th-radius-code:3px;--th-h2-bar-w:2px;--th-h1-size:clamp(1.95rem,1.25rem + 2.65vw,3.45rem);--th-h1-weight:900;--th-h1-spacing:-0.03em;--th-h1-line:1.18;}
+@media (prefers-color-scheme: dark){:root{--bg:#0c0e13;--surface:#141821;--ink:#eef2f8;--muted:#9ba6ba;--line:#283040;--accent:#4fc1ad;--accent-ink:#7fd6c6;--note:#161c28;--code:#1d2433;--link:#85b0ff;--card:#141821;--card-line:#3c4860;--shadow:0 14px 36px rgba(0,0,0,.48);--th-signal:#4fc1ad;--th-on-accent:#0c0e13;}}
+.skip{color:var(--th-on-accent)}
+body{font-family:var(--th-font-body)}
+h1,h2,h3{font-family:var(--th-font-display)}
+code,.mermaid-scroll pre{font-family:var(--th-font-mono)}
+h2{margin-left:0;padding-left:0;border-left:0;border-top:2px solid var(--th-signal,var(--accent));padding-top:10px}
+@media (min-width:761px){section.summary-card h2{border-top:0;padding-top:0}}
+header.hero{text-align:left;max-width:720px;margin-left:auto;margin-right:auto}
+header.hero h1,header.hero p.lede{margin-left:0}
+h1{word-break:keep-all;overflow-wrap:anywhere;font-size:var(--th-h1-size);font-weight:var(--th-h1-weight);letter-spacing:var(--th-h1-spacing);line-height:var(--th-h1-line);}
+figure img,.mermaid-scroll,.table-scroll,.lane{border-radius:var(--th-radius)}
+section.summary-card{border-radius:var(--th-radius-card)}
+aside.note{border-radius:var(--th-radius-note)}
+code{border-radius:var(--th-radius-code)}
+</style>
+<style data-polish>
+/* 互動探索器：高對比 WCAG AA (≥4.5:1)、按鈕背景無延遲 transition */
+.dg-explorer {
+  margin: 1.8rem 0;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.dg-explorer-head {
+  padding: 0.9rem 1.1rem;
+  background: var(--note);
+  border-bottom: 1px solid var(--line);
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+.dg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.75rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.dg-tab {
+  appearance: none;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.45rem 0.85rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.dg-tab:hover {
+  border-color: var(--accent);
+}
+.dg-tab.is-active,
+.dg-explorer .dg-tabs button.dg-tab[aria-selected="true"] {
+  background: #0b5c51;
+  border-color: #0b5c51;
+  color: #ffffff;
+}
+.dg-panel {
+  display: none;
+  padding: 1.1rem;
+}
+.dg-panel.is-active {
+  display: block;
+}
+.dg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+@media (max-width: 720px) {
+  .dg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.dg-box {
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg);
+}
+.dg-box.bad {
+  border-left: 4px solid #a13426;
+}
+.dg-box.good {
+  border-left: 4px solid #0f7b6c;
+}
+.dg-box.warn {
+  grid-column: 1 / -1;
+  border-left: 4px solid #b87320;
+  background: var(--note);
+}
+.dg-box-lbl {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+.dg-box p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.dg-checklist {
+  margin: 1.2rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-top: 1px solid var(--line);
+  background: var(--note);
+}
+.dg-check-item {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  margin: 0.45rem 0;
+  font-size: 0.92rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.dg-check-result {
+  margin-top: 0.7rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 3px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  .dg-tab.is-active,
+  .dg-explorer .dg-tabs button.dg-tab[aria-selected="true"] {
+    background: #4fc1ad;
+    border-color: #4fc1ad;
+    color: #0c0e13;
+  }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="三十秒版">速讀</a></li><li><a href="#sec-2" title="寫一堆指令，為什麼反而讓 agent 更難自主？">核心論點</a></li><li><a href="#sec-3" title="三個 skill 各自落在 AI 工程的哪一層？">工程分層</a></li><li><a href="#sec-4" title="把「寫得出來」變成「改得動 agent 決策」">落地寫法</a></li><li><a href="#sec-5" title="網友怎麼吐槽，研究又怎麼說">社群與研究</a></li><li><a href="#sec-6" title="回到自己的專案，明天可以先試哪一步？">檢核與結論</a></li><li><a href="#sec-7" title="製作說明">說明</a></li><li><a href="#sec-8" title="來源清單">來源</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">深度導讀</p>
+<h1>2027 年真的只需要三個 Agent Skill？拆解 Lauren Tan 的自主決策最小集</h1>
+<p class="lede">從 /design-principles、/project-goals 到 /empirical-research：哪些有研究撐腰、哪個前提推文沒說完</p>
+<p class="byline">整理：2026-12-29　資料截至 2026-12-29</p>
+</header>
+<main id="main"><article>
+<figure class="hero-figure"><img src="images/hero-16x9.webp" alt="無文字的社論風格建築製圖插畫：石板玻璃方柱、黃銅藍綠水平稜鏡、放大鏡與網格卡片，以炭筆虛線圍繞發光多面體核心。" width="1344" height="756" loading="eager" style="--ar-d:1344/756" tabindex="0" role="button" aria-label="放大圖片：無文字的社論風格建築製圖插畫：石板玻璃方柱、黃銅藍綠水平稜鏡、放大鏡與網格卡片，以炭筆虛線圍繞發光多面體核心。"><figcaption>以建築製圖比喻三個基礎 Skill：原則方柱、量尺稜鏡、實證透鏡，共同校準中間的自主決策核心。</figcaption></figure>
+<aside class="note"><p>本導讀的分析與撰稿由 AI 模型完成，不是人類分析，也沒有經過人工逐句校稿。</p></aside>
+<section class="summary-card" aria-labelledby="sec-1">
+<h2 id="sec-1">三十秒版</h2>
+<p>台灣時間 2026 年 12 月 29 日 03:23（2026-12-28 19:23 UTC），SpaceXSI Principal Engineer、也是 React Compiler v1.0 共同作者 Lauren Tan（<a href="https://x.com/poteto/status/2137630422595231887" target="_blank" rel="noopener noreferrer">@poteto</a>）發了一則只有 658 字元的 X 長推文。截至 09:43 擷取，約 6 小時 20 分鐘內累積 537,227 次瀏覽、13,529 讚與 16,839 書籤（書籤／讚約 1.24 倍）。</p>
+<p>她提出一個反直覺的預測：到了 2027 年，想讓 AI agent 更自主地工作，你可能大概只需要三個最根本的 skill：</p>
+<ul><li><code>/design-principles</code>：記錄長期適用、用來做決策的原則。</li><li><code>/project-goals</code>：定義整體專案與子系統怎麼衡量成功。</li><li><code>/empirical-research</code>：拿新需求與新點子去對照原則與 skill，並做實證檢查。</li></ul>
+<p>對照公開文件與實證研究，現有資料對「聚焦規範＋明確評測」提供部分支持，但尚未直接驗證她點名的這三個 skill 組合。推文裡最關鍵、也最容易被跳過的是後半句條件——初期人要留在迴圈中，而且<strong>要把原則與目標拿去做 eval（評估）</strong>。沒有這一步，模型還是只會很聽話地執行壞原則。</p>
+<p><a href="translation-zh.html">完整原文與繁中對照譯本</a></p>
+<hr>
+</section>
+<h2 id="sec-2">寫一堆指令，為什麼反而讓 agent 更難自主？</h2>
+<p>很多團隊導入 coding agent 時，第一個反射動作都是把規範越寫越厚：專案架構說明、命名風格、審查流程、常用腳本，全部塞進 <code>CLAUDE.md</code>、<code>AGENTS.md</code> 或數十個 skill 資料夾。短期看似安心，久了卻常撞上兩個摩擦：上下文變得擁擠、指令彼此打架，每次叫 agent 改一個小按鈕，它都要先讀完整座圖書館。</p>
+<p>Lauren Tan 自己就是最熟悉這條路的人之一。她曾在 Cursor 官方 GitHub 分享工程 skill 框架 <a href="https://github.com/cursor/plugins/blob/main/pstack/README.md" target="_blank" rel="noopener noreferrer"><code>pstack</code></a>，2026 年 11 月在 AI Engineer CODE 2026 的演講 <a href="https://ai.engineer/code/2026/talks/lauren-tan" target="_blank" rel="noopener noreferrer"><em>All Code Is Slop (Except Mine)</em></a> 中，也談到 Grok Bot 團隊的 agent 工程實務。</p>
+<p>當有人在她這次的貼文底下追問 <code>pstack</code> 是不是要被淘汰了，她<a href="https://x.com/poteto/status/2137646172231909722" target="_blank" rel="noopener noreferrer">回覆</a>了短短四個字：<em>it will shrink more</em>（還會再進一步縮減）。</p>
+<p>工程紀律她沒丟，只是換了個問題。模型都會寫程式了，人還要教它什麼？她的答案大概是：怎麼選、怎麼算好、怎麼查證。</p>
+<p>不過她的用詞其實很克制。原文寫的是 <em>I think in 2027 you will probably only need these 3 elemental ones</em>——帶著推測的保留語氣，且目前用在她的新專案（<em>new project</em>），還不是跨組織驗證過的定論。至於書籤比讚還多，只能說明很多人把它存了下來，收藏數不等於成效證明。</p>
+<hr>
+<h2 id="sec-3">三個 skill 各自落在 AI 工程的哪一層？</h2>
+<p>把這三個 skill 攤平來看，很容易誤解成「三個不同的 prompt 模板」。放回 AI 應用工程的分層來看，分工清楚很多（先簡單說白話：<strong>Context</strong> 是餵給模型的背景與規則；<strong>Harness</strong> 是外圍的工具與執行環境）：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格（可左右捲動）"><table><thead><tr><th scope="col">Skill</th><th scope="col">在迴圈裡的角色</th><th scope="col">核心回答的問題</th></tr></thead><tbody><tr><td data-label="Skill"><code>/design-principles</code></td><td data-label="在迴圈裡的角色">Context：先定決策依據，供執行階段取用</td><td data-label="核心回答的問題">遇到取捨時選哪邊？</td></tr><tr><td data-label="Skill"><code>/project-goals</code></td><td data-label="在迴圈裡的角色">Context：替觀察與優化決定什麼叫進步</td><td data-label="核心回答的問題">怎樣才算做得好？</td></tr><tr><td data-label="Skill"><code>/empirical-research</code></td><td data-label="在迴圈裡的角色">驗證迴圈：對新想法做實測檢查</td><td data-label="核心回答的問題">這個想法真的成立嗎？</td></tr></tbody></table></div>
+<p>三者都不改動底層模型，但很吃外圍工具（Harness）。如果 <code>/empirical-research</code> 接不上測試環境、程式碼執行、搜尋或量測工具，「實證檢查」就會退化成模型自己推論自己。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-loop-zh-mobile.svg"><img src="images/fig-loop-zh.svg" alt="三個基礎 Skill 如何串成自主決策迴圈" width="1200" height="500" loading="lazy" style="--ar-d:1200/500;--ar-m:720/820" tabindex="0" role="button" aria-label="放大圖片：三個基礎 Skill 如何串成自主決策迴圈"></picture><figcaption>圖：三個基礎 Skill 在決策迴圈中的位置。實線是原文直接提到的連結；虛線是本文補上的延伸檢查點——原文只說拿新想法對照 principles 和 skills，沒有明講要同時對照 goals。</figcaption></figure>
+<p>上面那條虛線很值得停下來看一眼。<strong>原文寫的是 <code>research new asks and ideas against your principles and skills, empirically checked</code>，並未明列 <code>goals</code>。</strong>在真實專案裡，如果實證研究只看「有沒有符合設計原則」、卻忘了核對「有沒有推著整體或子系統的成功指標走」，就可能做出一份架構很漂亮、但對目標沒什麼幫助的改動。</p>
+<p>另外，高階決策 skill 可以精簡，不代表底層執行能力會消失。測試套件、權限邊界、錯誤回復與監控仍然少不了。</p>
+<hr>
+<h2 id="sec-4">把「寫得出來」變成「改得動 agent 決策」</h2>
+<p>產生一份讀起來很順的原則文件很容易，難的是它能不能<strong>真的改變 agent 在關鍵分岔路的決定</strong>。多數人卡在這裡。</p>
+<p>下面這個互動探索器整理了三個 skill 常見的空泛寫法、可執行寫法與失效訊號；即使不操作互動頁籤，也可以對照下面的說明閱讀。</p>
+<p>要判斷一條設計原則夠不夠硬，有個簡單測試：<strong>如果這條原則的反面沒有人會主張，它大概就太空泛了。</strong>比如「保持程式碼簡潔」誰都點頭，但根本擋不住過度設計。換成「在〔情境〕下，優先〔A〕而非〔B〕，因為〔理由〕；例外是〔條件〕」，再補正例與反例各一，agent 才能真的拿來判斷。</p>
+<p>同理，<code>/project-goals</code> 要同時涵蓋整體專案與子系統，建議帶齊五個欄位：<strong>指標、基線、門檻、量測方式、護欄指標</strong>。少了護欄指標，最常發生的就是 Goodhart 化——數字變漂亮了，實際體驗卻沒變，例如 agent 為了拉高測試通過率而刪掉難測的案例。</p>
+<h3>四個常見失效模式</h3>
+<ul><li><strong>目標衝突</strong>：同類問題每次做出相反取捨。作法是明訂優先順序，超出範圍交回人類拍板。</li><li><strong>指標 Goodhart 化</strong>：單一數字進步，使用者體感持平或惡化。作法是加上護欄指標，保留 agent 看不到的評測集。</li><li><strong>未經實證進決策迴圈</strong>：一次性推論被寫成原則，之後反覆引用。作法是新原則先標「假設」，補證據與審核後才轉正。</li><li><strong>自己出題自己評分</strong>：實證結論幾乎每次都支持原提案。作法是先定否證條件，交由獨立工具或人檢查。</li></ul>
+<h3>怎麼一步步放權，而不是一次全開</h3>
+<p>Lauren 特別提醒初期人要留在迴圈內，但沒有給出放權順序。比較不會翻車的節奏，是照風險與可回復性分段打開：</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-eval-zh-mobile.svg"><img src="images/fig-eval-zh.svg" alt="自主放權的四個階段" width="1200" height="360" loading="lazy" style="--ar-d:1200/360;--ar-m:720/620" tabindex="0" role="button" aria-label="放大圖片：自主放權的四個階段"></picture><figcaption>圖：示意比例，橫軸呈現不同風險階段建議由人工把關與交由 agent 處理的權重；實際開放比例須依各專案的 eval 結果調整。</figcaption></figure>
+<p>定義原則與目標由人主導；建立 eval 與反例時人機各半；低風險、可回復的日常決策可以逐步放手給 agent 跑自動檢查；至於牽涉金錢、權限、對外發布或資料刪除的高風險不可逆動作，仍應留給人核准。如果會使用第三方 skill，安裝前也應檢查來源與內容，並用最小權限劃定授權邊界，避免供應鏈與越權風險。</p>
+<hr>
+<h2 id="sec-5">網友怎麼吐槽，研究又怎麼說</h2>
+<p>這節嚴格區分「針對這則貼文的直接回應」與「獨立發布的平行對照研究」。</p>
+<h3>直接回應（Direct Responses）</h3>
+<p>貼文發布於台灣時間 2026 年 12 月 29 日凌晨，截至查證時僅六個多小時，國際開發者社群已有幾則切題的交鋒：</p>
+<ul><li><strong>Daniel Miessler</strong>：在 <a href="https://x.com/DanielMiessler/status/2137636399398719954" target="_blank" rel="noopener noreferrer">2026-12-28 19:46 UTC 的回覆</a>中質疑，既然設計原則、目標與評估這麼根本，為什麼要封裝成按需調用的 skill，而不是放進每次都會載入的系統基礎規範？按需載入省上下文，但 agent 可能漏讀；每次都載入比較保險，代價是占空間。</li><li><strong>Will（<code>@stillworklate</code>）</strong>：在<a href="https://x.com/stillworklate/status/2137633337313292600" target="_blank" rel="noopener noreferrer">回覆</a>中問了最難的一題——一項設計原則可能錯了好幾個月才冒出問題，到底該怎麼 eval 它？</li><li><strong>Lauren Tan 本人補充</strong>：被問到 <code>pstack</code> 是否退場時，回覆 <a href="https://x.com/poteto/status/2137646172231909722" target="_blank" rel="noopener noreferrer"><em>it will shrink more</em></a>，確認她正往精簡技能體系的方向走，但未承諾最後只剩三個。</li><li><strong>其他社群案例</strong>：Sebastian Bugal（<code>@nullnameguy</code>）<a href="https://x.com/nullnameguy/status/2137636344071324127" target="_blank" rel="noopener noreferrer">提到</a>自己也在用類似的 <code>/decide</code>（無公開成效數據）；Nenad Mancevic（<code>@manca1</code>）<a href="https://x.com/manca1/status/2137649601368981769" target="_blank" rel="noopener noreferrer">追問</a>怎麼把這套方法對應回商業指標。</li></ul>
+<aside class="note"><p>檢索缺口：截至 2026-12-29，尚未查到國際主流科技媒體、Hacker News／Reddit 或台灣繁體中文媒體針對這則貼文的新報導。遠見雜誌 <a href="https://www.gvm.com.tw/article/135000" target="_blank" rel="noopener noreferrer">2026-11-30 的人物報導</a>早於本貼文，屬背景資料而非直接回應。</p></aside>
+<h3>平行對照研究與官方文件</h3>
+<p>以下資料均為獨立發布的文件或研究，不是針對這則貼文的回應：</p>
+<ul><li><strong>SkillsBench v4（2026-06-14，預印本）</strong>：<a href="https://arxiv.org/abs/2602.12670v4" target="_blank" rel="noopener noreferrer">arXiv 2602.12670v4</a> 測試顯示，提供整理過的 Skills 可讓平均通過率從 33.9% 升至 50.5%（+16.6 個百分點）；依數量分組看，2～3 項這組改善 +19.0 個百分點（34.4% → 53.4%），4 項以上只改善 +10.1 個百分點（34.8% → 44.9%）。要特別保留限制：這是不同任務間的分組統計，不是相同任務控制技能數量的實驗，也沒有測過 Lauren 指定的三個 skill。</li><li><strong>Evaluating AGENTS.md v3（2026-09-29，預印本）</strong>：<a href="https://arxiv.org/abs/2602.11988v3" target="_blank" rel="noopener noreferrer">arXiv 2602.11988v3</a> 提醒，加入通用專案層級上下文文件並未普遍提升成功率，平均推論成本反而增加超過 20%。換言之，agent 很聽話地讀完規則，不代表結果變好。本文的建議是：留專案特有、而且實際測得出差異的規範就好。</li><li><strong>Anthropic《Agent Skills》與 <code>CLAUDE.md</code></strong>：<a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">官方文章（2025-10-16）</a>提出漸進式揭露，<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">Claude Code Memory 文件</a>把每次載入的常駐指引（<code>CLAUDE.md</code>）和按需載入的多步驟程序（Skills）分開。照這個分法，Daniel Miessler 的質疑確實有道理——最底層的原則未必該放成按需 skill。</li><li><strong>OpenAI《Harness Engineering》與 <code>AGENTS.md</code></strong>：<a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">官方文章（2026-02-11）</a>用精簡 <code>AGENTS.md</code> 當索引，靠結構化文件、自訂 Linter、架構測試與 CI 真正落實約束。</li><li><strong>Google ADK 與 Anthropic Evals</strong>：<a href="https://adk.dev/evaluate/" target="_blank" rel="noopener noreferrer">Google ADK 評估文件</a>把評估拆成最終回答與工具呼叫路徑（trajectory）；<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic《Demystifying evals for AI agents》（2026-01-09）</a>強調對同一任務重複執行看穩定度，而且要檢查外部環境的真實狀態，別只信模型說「做完了」。</li></ul>
+<hr>
+<h2 id="sec-6">回到自己的專案，明天可以先試哪一步？</h2>
+<p>如果你已經在用 Claude Code、Codex 或類似的 coding agent，不需要一次砍光規則，也不用急著全自動。一個週末就能跑完的最小起手式只有三步：</p>
+<ol class="takeaways"><li>找出最近 5 到 10 次你推翻 agent 提案的情況，把真正決定取捨的理由壓縮成 <strong>3 到 5 條「優先 A 而非 B」的原則</strong>（寫不進這句型的先丟掉）。</li><li>替專案挑 <strong>1 個整體指標、1 個子系統指標、至少 1 個護欄指標</strong>，寫下目前的基線數字。</li><li>拿幾個沒放進規則裡的舊案例做對照測試，看 agent 在「有原則 vs 沒原則」時做的決定有沒有更貼近你的判斷。</li></ol>
+<p>檔名叫什麼都行。先看這幾條原則有沒有讓 agent 少犯你最近糾正過的錯，沒有就刪掉。</p>
+<hr>
+<h2 id="sec-7">製作說明</h2>
+<p>本導讀由 AI 模型完成，不是人類分析，未經人工逐句校稿。部分 arXiv 研究屬預印本；原推文截至擷取時僅發布約六個多小時，主流媒體尚未形成完整覆蓋；文中原則與目標範例數字僅供示意。另附 <a href="translation-zh.html">原文與繁中對照譯本</a>。</p>
+<hr>
+<h2 id="sec-8">來源清單</h2>
+<ul class="sources"><li><a href="https://x.com/poteto/status/2137630422595231887" target="_blank" rel="noopener noreferrer">Lauren Tan（@poteto）X 原始貼文（2026-12-28 UTC）</a></li><li><a href="https://x.com/poteto/status/2137646172231909722" target="_blank" rel="noopener noreferrer">Lauren Tan 回覆 pstack 縮減計畫（2026-12-28 UTC）</a></li><li><a href="https://x.com/DanielMiessler/status/2137636399398719954" target="_blank" rel="noopener noreferrer">Daniel Miessler 直接回覆（2026-12-28 UTC）</a></li><li><a href="https://x.com/stillworklate/status/2137633337313292600" target="_blank" rel="noopener noreferrer">Will（@stillworklate）直接回覆（2026-12-28 UTC）</a></li><li><a href="https://x.com/nullnameguy/status/2137636344071324127" target="_blank" rel="noopener noreferrer">Sebastian Bugal（@nullnameguy）直接回覆（2026-12-28 UTC）</a></li><li><a href="https://x.com/manca1/status/2137649601368981769" target="_blank" rel="noopener noreferrer">Nenad Mancevic（@manca1）直接回覆（2026-12-28 UTC）</a></li><li><a href="https://ai.engineer/code/2026/talks/lauren-tan" target="_blank" rel="noopener noreferrer">Lauren Tan－AI Engineer CODE 2026 演講（2026-11-11）</a></li><li><a href="https://github.com/cursor/plugins/blob/main/pstack/README.md" target="_blank" rel="noopener noreferrer">Cursor 官方 GitHub－pstack README</a></li><li><a href="https://react.dev/blog/2025/10/07/react-compiler-1" target="_blank" rel="noopener noreferrer">React Compiler v1.0 官方部落格（2025-10-07）</a></li><li><a href="https://www.gvm.com.tw/article/135000" target="_blank" rel="noopener noreferrer">遠見雜誌－Lauren Tan 人物報導（2026-11-30，背景資料）</a></li><li><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">Anthropic－Equipping agents for the real world with Agent Skills（2025-10-16）</a></li><li><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">Claude Code Memory 與 CLAUDE.md 官方文件</a></li><li><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">OpenAI－Harness engineering: leveraging Codex in an agent-first world（2026-02-11）</a></li><li><a href="https://developers.openai.com/codex/guides/agents-md/" target="_blank" rel="noopener noreferrer">OpenAI Codex－Custom instructions with AGENTS.md</a></li><li><a href="https://adk.dev/evaluate/" target="_blank" rel="noopener noreferrer">Google ADK－Why evaluate agents &amp; Criteria</a></li><li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic－Demystifying evals for AI agents（2026-01-09）</a></li><li><a href="https://arxiv.org/abs/2602.12670v4" target="_blank" rel="noopener noreferrer">SkillsBench v4（arXiv:2602.12670v4，2026-06-14）</a></li><li><a href="https://arxiv.org/abs/2602.11988v3" target="_blank" rel="noopener noreferrer">Evaluating AGENTS.md v3（arXiv:2602.11988v3，2026-09-29）</a></li></ul>
+</article></main>
+<footer>
+<p>本導讀的分析與撰稿由 AI 模型完成，不是人類分析，也沒有經過人工逐句校稿。</p>
+<p>原始來源：<a href="https://x.com/poteto/status/2137630422595231887" target="_blank" rel="noopener noreferrer">Lauren Tan（@poteto）X 貼文</a>｜<a href="translation-zh.html">完整原文與繁中對照譯本</a></p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img')||box.appendChild(document.createElement('img')), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+<script data-polish>
+(function () {
+  var html = [
+    '<section class="dg-explorer" aria-label="三個基礎 Skill 寫法互動對照探索器">',
+    '  <div class="dg-explorer-head">互動探索器：空泛寫法 vs 可執行寫法（點選或用左右方向鍵切換）</div>',
+    '  <div class="dg-tabs" role="tablist" aria-label="三個 Skill">',
+    '    <button type="button" class="dg-tab is-active" role="tab" id="tab-dp" aria-selected="true" aria-controls="panel-dp">/design-principles</button>',
+    '    <button type="button" class="dg-tab" role="tab" id="tab-pg" aria-selected="false" aria-controls="panel-pg">/project-goals</button>',
+    '    <button type="button" class="dg-tab" role="tab" id="tab-er" aria-selected="false" aria-controls="panel-er">/empirical-research</button>',
+    '  </div>',
+    '  <div class="dg-panel is-active" role="tabpanel" id="panel-dp" aria-labelledby="tab-dp">',
+    '    <div class="dg-grid">',
+    '      <div class="dg-box bad"><div class="dg-box-lbl">容易失效的空泛寫法</div><p>「保持程式碼簡潔，注重可維護性。」——沒有人會反對它的反面，遇到真實取捨時，agent 還是不知道該選哪邊。</p></div>',
+    '      <div class="dg-box good"><div class="dg-box-lbl">可執行的寫法</div><p>「新增功能時，優先沿用現有模組而非建立新抽象，因為過早抽象會拉高修改成本；例外是同一邏輯已出現三次（附正例與反例各一）。」</p></div>',
+    '      <div class="dg-box warn"><div class="dg-box-lbl">常見失效警示</div><p>條目只增不減、彼此衝突，或沒有標記理由與複查日期；原則可能錯了好幾個月才在線上爆出問題。</p></div>',
+    '    </div>',
+    '  </div>',
+    '  <div class="dg-panel" role="tabpanel" id="panel-pg" aria-labelledby="tab-pg">',
+    '    <div class="dg-grid">',
+    '      <div class="dg-box bad"><div class="dg-box-lbl">容易失效的空泛寫法</div><p>「提升搜尋體驗與系統效能。」——沒有基線、沒有門檻、也沒有護欄，agent 無法分辨改動算進步還是退步。</p></div>',
+    '      <div class="dg-box good"><div class="dg-box-lbl">可執行的寫法</div><p>「整體：首次搜尋命中率由 60% 升至 75%（每週抽樣）。子系統：API p95 延遲低於 300 ms。護欄：零結果比例不得上升、查詢成本增幅不超過 10%。」（數字為示意，須換成自家基線）</p></div>',
+    '      <div class="dg-box warn"><div class="dg-box-lbl">常見失效警示</div><p>指標遭 Goodhart 化：數字變好看，實際體驗卻沒變（例如刪掉難測的測試案例來拉高通過率）。</p></div>',
+    '    </div>',
+    '  </div>',
+    '  <div class="dg-panel" role="tabpanel" id="panel-er" aria-labelledby="tab-er">',
+    '    <div class="dg-grid">',
+    '      <div class="dg-box bad"><div class="dg-box-lbl">容易失效的空泛寫法</div><p>「請評估這個新點子合不合理。」——沒有外部工具與否證條件，很容易退化成模型自己幫自己的提案寫推薦信。</p></div>',
+    '      <div class="dg-box good"><div class="dg-box-lbl">可執行的寫法</div><p>「對照現有原則、專案目標與既有 skill；先寫下什麼結果算推翻這個想法，再跑實測或查一手資料，確認外部環境真的達到預期。」</p></div>',
+    '      <div class="dg-box warn"><div class="dg-box-lbl">常見失效警示</div><p>自己出題自己評分，或把一次性推論直接寫成原則、之後反覆引用，形成錯誤迴圈。</p></div>',
+    '    </div>',
+    '  </div>',
+    '  <div class="dg-checklist">',
+    '    <div class="dg-box-lbl">30 秒自主度自檢（勾選目前團隊已具備的條件）</div>',
+    '    <label class="dg-check-item"><input type="checkbox" data-dg-check> <span>原則寫得出「優先 A 而非 B」與例外條件，不是每個人都同意的口號。</span></label>',
+    '    <label class="dg-check-item"><input type="checkbox" data-dg-check> <span>專案與子系統都有可量測指標與護欄，不會只盯單一數字。</span></label>',
+    '    <label class="dg-check-item"><input type="checkbox" data-dg-check> <span>實證檢查接得上真實測試、執行或外部查證工具，不只靠模型推論。</span></label>',
+    '    <label class="dg-check-item"><input type="checkbox" data-dg-check> <span>有獨立 eval 案例與人工抽查，能偵測原則過期或目標偏移。</span></label>',
+    '    <div class="dg-check-result" aria-live="polite"></div>',
+    '  </div>',
+    '</section>'
+  ].join('\n');
+
+  var mountPoint = null;
+  var headings = document.querySelectorAll('main h2, article h2, h2');
+  for (var i = 0; i < headings.length; i++) {
+    if (headings[i].textContent.indexOf('寫得出來') !== -1) {
+      var target = headings[i].nextElementSibling;
+      while (target && target.tagName !== 'P' && target.tagName !== 'H2') {
+        target = target.nextElementSibling;
+      }
+      if (target && target.tagName === 'P') {
+        mountPoint = target;
+      } else {
+        mountPoint = headings[i];
+      }
+      break;
+    }
+  }
+  if (mountPoint) {
+    mountPoint.insertAdjacentHTML('afterend', html);
+  }
+
+  var explorers = document.querySelectorAll('.dg-explorer');
+  explorers.forEach(function (root) {
+    var tabs = root.querySelectorAll('[role="tab"]');
+    var panels = root.querySelectorAll('[role="tabpanel"]');
+    function activate(tab) {
+      var targetId = tab.getAttribute('aria-controls');
+      tabs.forEach(function (t) {
+        var active = t === tab;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.classList.toggle('is-active', active);
+      });
+      panels.forEach(function (p) {
+        p.classList.toggle('is-active', p.id === targetId);
+      });
+    }
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { activate(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var idx = Array.prototype.indexOf.call(tabs, tab);
+        if (e.key === 'ArrowRight') {
+          var next = tabs[(idx + 1) % tabs.length];
+          next.focus();
+          activate(next);
+        } else if (e.key === 'ArrowLeft') {
+          var prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          activate(prev);
+        }
+      });
+    });
+
+    var checks = root.querySelectorAll('input[type="checkbox"][data-dg-check]');
+    var result = root.querySelector('.dg-check-result');
+    if (checks.length && result) {
+      function updateScore() {
+        var n = 0;
+        checks.forEach(function (c) { if (c.checked) n += 1; });
+        if (n === 0) {
+          result.textContent = '目前 0/4：建議先留在「人工定義」階段，別急著放權給 agent。';
+        } else if (n <= 2) {
+          result.textContent = '目前 ' + n + '/4：適合讓 agent 提建議與跑草稿，決策仍須人工審核。';
+        } else if (n === 3) {
+          result.textContent = '目前 3/4：可試著開放「低風險、可回復」的決策，並保留抽查機制。';
+        } else {
+          result.textContent = '目前 4/4：已具備小範圍自主迴圈基礎；高風險不可逆動作仍建議人工核准。';
+        }
+      }
+      checks.forEach(function (c) { c.addEventListener('change', updateScore); });
+      updateScore();
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
